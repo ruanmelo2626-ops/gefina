@@ -10,8 +10,9 @@ export default function InvoicePage() {
             issueDate: '2026-09-01',
             dueDate: '2026-10-31',
             customer: {
+                id: 1,
                 name: 'Construtora Meridiano',
-                email: 'contato@comercial.meridiano.com.br',
+                email: 'contato@comercial.meridiano.com.br'
             },
         },
         {
@@ -21,8 +22,9 @@ export default function InvoicePage() {
             issueDate: '2026-10-01',
             dueDate: '2026-10-31',
             customer: {
+                id: 1,
                 name: 'Gráfica nova vida',
-                email: 'contato@graficavida.com.br',
+                email: 'contato@graficavida.com.br'
             },
         },
         {
@@ -32,8 +34,9 @@ export default function InvoicePage() {
             issueDate: '2026-10-12',
             dueDate: '2026-11-17',
             customer: {
+                id: 3,
                 name: 'Tendi tudo',
-                email: 'contato@tenditudo.com.br',
+                email: 'contato@tenditudo.com.br'
             },
         },
     ];

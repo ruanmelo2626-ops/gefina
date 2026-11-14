@@ -1,9 +1,6 @@
-type InvoiceStatus = 'paid' | 'pending';
+import { monitorEventLoopDelay } from "node:perf_hooks";
 
-interface Customer {
-  name: string;
-  email: string;
-}
+type InvoiceStatus = 'paid' | 'pending';
 
 export interface Invoice {
   id: number;
@@ -11,5 +8,9 @@ export interface Invoice {
   status: InvoiceStatus;
   issueDate: string;
   dueDate: string;
-  customer: Customer;
+  customer: {
+    id: number;
+    name: string;
+    email: string;
+  };
 }

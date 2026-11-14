@@ -11,7 +11,11 @@ interface Invoice {
   status: InvoiceStatus;
   issueDate: string;
   dueDate: string;
-  customer: Customer;
+  customer: {
+    id: number;
+    name: string;
+    email: string;
+  };
 }
 
 const invoices: Invoice[] = [
@@ -22,8 +26,9 @@ const invoices: Invoice[] = [
     issueDate: '2026-09-01',
     dueDate: '2026-10-31',
     customer: {
+      id: 1,
       name: 'Construtora Meridiano',
-      email: 'contato@comercial.meridiano.com.br',
+      email: 'contato@comercial.meridiano.com.br'
     },
   },
   {
@@ -33,8 +38,9 @@ const invoices: Invoice[] = [
     issueDate: '2026-10-01',
     dueDate: '2026-10-31',
     customer: {
+      id: 2,
       name: 'Gráfica nova vida',
-      email: 'contato@graficavida.com.br',
+      email: 'contato@graficavida.com.br'
     },
   },
   {
@@ -44,8 +50,9 @@ const invoices: Invoice[] = [
     issueDate: '2026-10-12',
     dueDate: '2026-11-17',
     customer: {
+      id: 3,
       name: 'Tendi tudo',
-      email: 'contato@tenditudo.com.br',
+      email: 'contato@tenditudo.com.br'
     },
   },
 ];
