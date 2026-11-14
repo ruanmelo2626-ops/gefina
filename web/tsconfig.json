@@ -2,9 +2,11 @@
 {
   "compilerOptions": {
     "lib": ["ESNext", "DOM"],
+    "moduleResolution": "bundler",
     "jsx": "react-jsx",
     "module": "esnext",
     "allowImportingTsExtensions": true,
     "noEmit": true,
+    "types": ["node"]
   }
 }
