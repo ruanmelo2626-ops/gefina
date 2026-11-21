@@ -9,6 +9,10 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^1.9.4",
+    "@types/express": "^5.0.6",
     "typescript": "5.2.2"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
   }
 }

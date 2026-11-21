@@ -1,52 +1,42 @@
+import { useState, useEffect } from 'react';
+
 import { Invoice } from './invoicetype'
+
 import InvoiceTable from "./InvoiceTable";
 
 export default function InvoicePage() {
-    const invoices: Invoice[] = [
-        {
-            id: 1,
-            amount: 989289,
-            status: 'pending',
-            issueDate: '2026-09-01',
-            dueDate: '2026-10-31',
-            customer: {
-                id: 1,
-                name: 'Construtora Meridiano',
-                email: 'contato@comercial.meridiano.com.br'
-            },
-        },
-        {
-            id: 2,
-            amount: 343453,
-            status: 'paid',
-            issueDate: '2026-10-01',
-            dueDate: '2026-10-31',
-            customer: {
-                id: 1,
-                name: 'Gráfica nova vida',
-                email: 'contato@graficavida.com.br'
-            },
-        },
-        {
-            id: 3,
-            amount: 858925,
-            status: 'pending',
-            issueDate: '2026-10-12',
-            dueDate: '2026-11-17',
-            customer: {
-                id: 3,
-                name: 'Tendi tudo',
-                email: 'contato@tenditudo.com.br'
-            },
-        },
-    ];
+    const [invoices, setInvoices] = useState<Invoice[]>([]);
+    const [error, setError] = useState<null | string>(null);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        async function getInvoices (): Promise<void> {
+
+            setError(null);
+            
+            try {
+                const response = await fetch('/api/invoices');
+                const datas = await response.json();
+
+                setInvoices(datas);
+            } catch {
+                setError('Não foi possível obter relação de faturas.')
+            } finally {
+                setLoading(false);
+            }
+
+    }
+
+        getInvoices();
+
+    }, [])
 
     return (
         <>
             <h1>Faturas</h1>
 
             <main>
-                <InvoiceTable datas={invoices} />
+                {loading ? <p>Carregando...</p>: error ? <p>{error}</p> : <InvoiceTable datas={invoices} /> }
             </main>
         </>
     );
