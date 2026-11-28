@@ -1,4 +1,4 @@
-import { Invoice } from './invoicetype'
+import { Invoice } from '../types/invoicetype'
 import InvoiceRow from './InvoiceRow';
 
 interface InvoiceTableProps {

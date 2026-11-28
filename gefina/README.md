@@ -21,4 +21,4 @@ O Gefina registra os clientes de uma organização e as faturas emitidas contra 
 
 ---
 
-Acesse: [gefina.onrender.com](https://gefina-p12j.onrender.com)
+Acesse: https://gefina-p12j.onrender.com/
