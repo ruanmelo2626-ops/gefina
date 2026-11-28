@@ -1,5 +1,5 @@
+﻿import path from 'node:path';
 import express from 'express';
-
 import invoiceRouter from './invoice.route.ts';
 
 const app = express();
@@ -15,7 +15,13 @@ app.get('/api/health', (req, res) => {
 
 app.use('/api/invoices', invoiceRouter);
 
-app.use(express.static('../web/dist'));
+const webDistPath = path.resolve(import.meta.dirname, '../web/dist');
+
+app.use(express.static(webDistPath));
+
+app.get(/^(?!\/api).*/, (req, res) => {
+  res.sendFile(path.join(webDistPath, 'index.html'));
+});
 
 app.use((req, res) => {
   res.status(404).json({
@@ -26,4 +32,7 @@ app.use((req, res) => {
   });
 });
 
-app.listen(process.env.PORT);
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Servidor rodando na porta ${PORT}`);
+});
