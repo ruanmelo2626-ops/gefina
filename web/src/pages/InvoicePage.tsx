@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 
-import { Invoice } from './invoicetype'
+import { Invoice } from '../types/invoicetype'
 
-import InvoiceTable from "./InvoiceTable";
+import InvoiceTable from "../components/InvoiceTable";
 
 export default function InvoicePage() {
     const [invoices, setInvoices] = useState<Invoice[]>([]);
